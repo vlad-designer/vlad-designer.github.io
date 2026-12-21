@@ -76,3 +76,11 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 
 /* Match the Projects heading to the hero eyebrow. */
 #work .section-head h2{font-size:14px;font-weight:650;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;line-height:normal}
+
+
+/* Small, one-time scroll entrances; content stays visible without JavaScript. */
+@media(prefers-reduced-motion:no-preference){
+  .scroll-reveal{opacity:1;transform:translateY(0);transition:opacity .5s ease,transform .56s cubic-bezier(.22,.75,.22,1);transition-delay:var(--reveal-delay,0ms)}
+  .scroll-reveal.is-reveal-pending{opacity:0;transform:translateY(16px);transition:none}
+  .scroll-reveal.is-reveal-pending:focus-within{opacity:1;transform:none}
+}
