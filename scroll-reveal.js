@@ -1,32 +1,64 @@
 (() => {
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const targets = [...document.querySelectorAll('#work .section-head, #project-grid .project, #about > div')];
-  if (!targets.length) return;
-  const reveal = (el, delay = 0) => {
-    el.style.setProperty('--reveal-delay', `${delay}ms`);
-    el.classList.remove('is-reveal-pending');
-    observer.unobserve(el);
+  if (!targets.length || reduced.matches) return;
+  const grid = document.querySelector('#project-grid');
+  const about = document.querySelector('#about');
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+  // Measure untransformed layout coordinates so perspective never feeds back into itself.
+  const layoutTop = el => {
+    let y = 0;
+    for (let node = el; node; node = node.offsetParent) y += node.offsetTop;
+    return y;
   };
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting && !entry.target.hidden)
-      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-    let previousTop = -Infinity;
-    let delay = 0;
-    for (const entry of visible) {
-      const top = entry.boundingClientRect.top;
-      delay = Math.abs(top - previousTop) < 20 ? Math.min(delay + 65, 130) : 0;
-      reveal(entry.target, delay);
-      previousTop = top;
+
+  let frame = 0;
+  let previous = new WeakMap();
+  function update() {
+    frame = 0;
+    if (reduced.matches) return;
+    const h = window.innerHeight;
+    const scroll = window.scrollY;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - h);
+    const mobile = window.innerWidth <= 720;
+    const depth = mobile ? 240 : 420;
+    const lift = mobile ? 16 : 24;
+    const start = h * 1.04;
+    const changes = [];
+    for (const el of targets) {
+      if (el.hidden || !el.offsetHeight) continue;
+      const top = layoutTop(el);
+      const end = Math.min(start - 1, Math.max(h * .56, top - maxScroll));
+      const progress = clamp((start - (top - scroll)) / (start - end), 0, 1);
+      const eased = 1 - (1 - progress) ** 2;
+      const values = [Math.round(-depth * (1 - eased)), Math.round(lift * (1 - eased)), Math.round(eased * 1000) / 1000];
+      const key = values.join(',');
+      if (previous.get(el) !== key) changes.push([el, key, values]);
     }
-  }, { threshold: 0.01, rootMargin: '0px 0px -18px 0px' });
-  for (const el of targets) {
-    // Don't flash or hide anything already visible on the initial screen.
-    if (!el.hidden) {
-      const bounds = el.getBoundingClientRect();
-      if (bounds.top < window.innerHeight && bounds.bottom > 0) continue;
+    for (const [el, key, [z, y, opacity]] of changes) {
+      previous.set(el, key);
+      el.style.setProperty('--depth-z', z + 'px');
+      el.style.setProperty('--depth-y', y + 'px');
+      el.style.setProperty('--depth-opacity', opacity);
+      el.classList.add('z-parallax');
     }
-    el.classList.add('scroll-reveal', 'is-reveal-pending');
-    el.addEventListener('focusin', () => reveal(el), { once: true });
-    observer.observe(el);
   }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  if (typeof ResizeObserver !== 'undefined') {
+    const resize = new ResizeObserver(schedule);
+    [document.body, grid, about].filter(Boolean).forEach(el => resize.observe(el));
+  }
+  if (grid && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(schedule).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }
+  reduced.addEventListener?.('change', schedule);
+  update();
 })();
