@@ -1,6 +1,6 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const targets = [...document.querySelectorAll('#work .section-head, #project-grid .project, #about > div')];
+  const targets = [...document.querySelectorAll('#project-grid .project, #about > div')];
   if (!targets.length || reduced.matches) return;
   const grid = document.querySelector('#project-grid');
   const about = document.querySelector('#about');
@@ -13,6 +13,9 @@
     return y;
   };
 
+  // The initial viewport is fully rendered, including partially visible cards.
+  const initialTop = window.scrollY;
+  const initialBottom = initialTop + window.innerHeight;
   let frame = 0;
   let previous = new WeakMap();
   function update() {
@@ -30,18 +33,19 @@
       if (el.hidden || !el.offsetHeight) continue;
       const top = layoutTop(el);
       const end = Math.min(start - 1, Math.max(h * .56, top - maxScroll));
-      const progress = clamp((start - (top - scroll)) / (start - end), 0, 1);
+      const fixed = top < h || (top < initialBottom && top + el.offsetHeight > initialTop);
+      const progress = fixed ? 1 : clamp((start - (top - scroll)) / (start - end), 0, 1);
       const eased = 1 - (1 - progress) ** 2;
       const values = [Math.round(-depth * (1 - eased)), Math.round(lift * (1 - eased)), Math.round(eased * 1000) / 1000];
-      const key = values.join(',');
-      if (previous.get(el) !== key) changes.push([el, key, values]);
+      const key = [fixed, ...values].join(',');
+      if (previous.get(el) !== key) changes.push([el, key, values, fixed]);
     }
-    for (const [el, key, [z, y, opacity]] of changes) {
+    for (const [el, key, [z, y, opacity], fixed] of changes) {
       previous.set(el, key);
       el.style.setProperty('--depth-z', z + 'px');
       el.style.setProperty('--depth-y', y + 'px');
       el.style.setProperty('--depth-opacity', opacity);
-      el.classList.add('z-parallax');
+      el.classList.toggle('z-parallax', !fixed);
     }
   }
 
