@@ -70,5 +70,17 @@ if (filters.length) {
   }
   window.addEventListener('hashchange', () => syncFilter(true));
   syncFilter(true);
+  const filterBar = work.querySelector('.filters');
+  if (filterBar) {
+    function updateStickyAbout() {
+      const bounds = filterBar.getBoundingClientRect();
+      filterBar.classList.toggle('is-stuck', window.scrollY > 0 && Math.abs(bounds.top) <= 1);
+    }
+    window.addEventListener('scroll', updateStickyAbout, { passive: true });
+    window.addEventListener('resize', updateStickyAbout);
+    window.addEventListener('hashchange', updateStickyAbout);
+    window.addEventListener('pageshow', updateStickyAbout);
+    updateStickyAbout();
+  }
 }
 const dialog=document.querySelector('#lightbox');if(dialog){document.querySelectorAll('.zoom').forEach(button=>button.addEventListener('click',()=>{dialog.querySelector('img').src=button.dataset.image;dialog.showModal()}));dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});}
