@@ -49,8 +49,8 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 /* Reduce About logos by 25% while leaving their grid intact. */
 .trusted-brand-grid img{transform:scale(.75);transform-origin:center}
 
-/* Add 40px to the space between About columns on desktop. */
-@media(min-width:721px){.about>div:nth-child(2){margin-left:40px;min-width:0}}
+/* Narrow the About Experience column while retaining its right alignment. */
+@media(min-width:721px){.about>div:nth-child(2){margin-left:clamp(40px,calc(20vw - 100px),100px);min-width:0}}
 
 
 /* Reveal projects in groups of eight. */
