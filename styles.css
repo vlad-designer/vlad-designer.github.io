@@ -45,3 +45,6 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 
 /* About partner and customer marks. */
 .about .trusted-brands{margin-top:30px;max-width:420px}.about .trusted-brands h3{margin:0 0 18px;font-size:19px;font-weight:650;letter-spacing:-.02em}.trusted-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px;align-items:center}.trusted-brand-grid>div{display:flex;align-items:center;justify-content:center;min-width:0;height:45px}.trusted-brand-grid img{display:block;width:auto;height:auto;max-width:100%;max-height:38px;object-fit:contain}.trusted-brand-grid img[src$="customer-virgin.png"]{max-height:42px}@media(max-width:720px){.about .trusted-brands{margin-top:24px}.trusted-brand-grid{gap:14px 12px}}
+
+/* Reduce About logos by 25% while leaving their grid intact. */
+.trusted-brand-grid img{transform:scale(.75);transform-origin:center}
