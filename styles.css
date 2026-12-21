@@ -110,3 +110,13 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 /* Shared Experience table columns keep all job titles aligned. */
 .experience span{text-align:left;justify-self:start}
 @media(min-width:721px){.experience{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;column-gap:12px}.experience>div{grid-column:1/-1;grid-template-columns:subgrid;column-gap:12px}}
+
+
+/* Compact two-row navigation on narrow phones only. */
+@media(max-width:480px){
+  .mast{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding-block:10px}
+  .mast .brand{align-self:flex-start;max-width:100%;min-width:0}
+  .mast nav{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:none;text-align:left;line-height:1.25}
+  .mast nav a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;white-space:nowrap}
+  .mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]{gap:6px}
+}
