@@ -19,11 +19,34 @@ if (filters.length) {
   });
   const hasUpdatedPreview = card => /-preview\.webp$/.test(card.querySelector('.thumb img').getAttribute('src'));
   const allOrder = [...cards.filter(hasUpdatedPreview), ...cards.filter(card => !hasUpdatedPreview(card))];
+  const grid = work.querySelector('.projects');
+  const pagination = document.querySelector('#projects-pagination');
+  const viewMore = document.querySelector('#view-more');
+  const pageSize = 8;
+  let visibleLimit = pageSize;
+  let appliedCategory = null;
   let appliedOrder = null;
+  let matchingCards = [];
+  function renderProjects() {
+    const visibleCards = new Set(matchingCards.slice(0, visibleLimit));
+    cards.forEach(card => { card.hidden = !visibleCards.has(card); });
+    document.querySelector('#no-results').hidden = matchingCards.length > 0;
+    if (pagination) pagination.hidden = visibleLimit >= matchingCards.length;
+  }
+  if (viewMore) viewMore.addEventListener('click', event => {
+    const firstNewCard = matchingCards[visibleLimit];
+    visibleLimit += pageSize;
+    renderProjects();
+    if (firstNewCard && (event.detail === 0 || pagination.hidden)) {
+      firstNewCard.querySelector('.card-link').focus({preventScroll: true});
+    }
+  });
   function syncFilter(scrollToWork = false) {
     const hash = location.hash.toLowerCase();
     const active = filters.find(link => link.getAttribute('href') === hash) || filters[0];
     const category = active.dataset.filter;
+    if (category !== appliedCategory) visibleLimit = pageSize;
+    appliedCategory = category;
     filters.forEach(link => {
       if (link === active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
@@ -32,16 +55,11 @@ if (filters.length) {
     if (desiredOrder !== appliedOrder) {
       let orderIndex = 0;
       const orderedCards = desiredOrder ? cards.map(card => desiredOrder.includes(card) ? desiredOrder[orderIndex++] : card) : cards;
-      const grid = work.querySelector('.projects');
       orderedCards.forEach(card => grid.appendChild(card));
       appliedOrder = desiredOrder;
     }
-    let count = 0;
-    cards.forEach(card => {
-      card.hidden = category !== 'All' && !card.dataset.category.split('|').includes(category);
-      if (!card.hidden) count++;
-    });
-    document.querySelector('#no-results').hidden = !!count;
+    matchingCards = [...grid.children].filter(card => category === 'All' || card.dataset.category.split('|').includes(category));
+    renderProjects();
     if (scrollToWork && category !== 'All') work.scrollIntoView({behavior: 'instant', block: 'start'});
   }
   window.addEventListener('hashchange', () => syncFilter(true));
