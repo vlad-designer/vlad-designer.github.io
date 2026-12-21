@@ -142,3 +142,20 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 .expertise-icon{display:block;color:var(--accent);width:22px;height:22px;flex:0 0 22px}
 @media(max-width:480px){.expertise-icon{width:20px;height:20px;flex-basis:20px}.expertise-grid h3{gap:6px}}
 @media(max-width:360px){.expertise-grid h3{align-items:flex-start;min-height:36px}}
+
+/* Product-scale metrics, aligned with the Core Expertise visual language. */
+.product-metrics h2{font-size:14px;font-weight:650;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;line-height:normal;margin:0}
+.product-metrics-home{border-top:1px solid var(--line);padding:27px 0 42px}
+.product-metrics-case{margin:0 0 32px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.metrics-grid{display:grid;grid-template-columns:repeat(var(--metric-cols,4),minmax(0,1fr));gap:22px;margin-top:22px}
+.metric-item{min-width:0;padding:0 16px 0 0;border-right:1px solid var(--line)}
+.metric-item:last-child{border-right:0;padding-right:0}
+.metric-value{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;color:var(--accent);font-size:clamp(28px,3.2vw,40px);font-weight:650;letter-spacing:-.045em;line-height:1.08;font-variant-numeric:tabular-nums}
+.metric-stars{color:#e9a324;letter-spacing:1px;font-size:15px;line-height:1;white-space:nowrap;display:inline-block}
+.metric-stars>span{background:linear-gradient(90deg,#e9a324 90%,#dfe1e7 90%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.metric-label{font-size:14px;color:var(--ink);font-weight:550;line-height:1.45;margin:7px 0 0}
+.metric-project{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.metric-project span{color:var(--accent)}
+.metric-project:hover{color:var(--accent)}
+@media(max-width:800px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.metric-item:nth-child(even){border-right:0;padding-right:0}.metric-item:last-child{border-right:0}.metrics-grid[style="--metric-cols:1"]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.product-metrics-home{padding:24px 0 32px}.product-metrics-case{margin-bottom:24px}.metrics-grid{gap:20px 14px;margin-top:18px}.metric-item{padding-right:10px}.metric-label{font-size:13px}.metric-project{font-size:12px}.metric-stars{font-size:13px}}
