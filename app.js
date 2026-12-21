@@ -3,11 +3,15 @@ if (filters.length) {
   const work = document.querySelector('#work');
   const cards = [...document.querySelectorAll('[data-category]')];
   const mobileCards = cards.filter(card => card.dataset.category.split('|').includes('Mobile'));
-  const mobileOrder = mobileCards.filter(card => !['projects/influencers-marketing.html', 'projects/hr-ai-mobile.html'].includes(card.querySelector('.card-link').getAttribute('href')));
-  for (const [href, position] of [['projects/influencers-marketing.html', 1], ['projects/hr-ai-mobile.html', 3]]) {
+  const mobileOrder = mobileCards.filter(card => !['projects/influencers-marketing.html', 'projects/trading-mobile.html', 'projects/hr-ai-mobile.html'].includes(card.querySelector('.card-link').getAttribute('href')));
+  for (const [href, position] of [['projects/influencers-marketing.html', 1], ['projects/trading-mobile.html', 2], ['projects/hr-ai-mobile.html', 3]]) {
     const card = mobileCards.find(card => card.querySelector('.card-link').getAttribute('href') === href);
     if (card) mobileOrder.splice(position, 0, card);
   }
+  const fintechCards = cards.filter(card => card.dataset.category.split('|').includes('Fintech'));
+  const tradingMobile = fintechCards.find(card => card.querySelector('.card-link').getAttribute('href') === 'projects/trading-mobile.html');
+  const fintechOrder = fintechCards.filter(card => card !== tradingMobile);
+  if (tradingMobile) fintechOrder.splice(2, 0, tradingMobile);
   const industrialCards = cards.filter(card => card.dataset.category.split('|').includes('Industrial & Engineering'));
   const industrialPriority = ["projects/vehicle-inventory.html","projects/data-monitoring.html","projects/startup-analytics.html","projects/marketing-analytics.html"];
   const industrialOrder = [...industrialCards].sort((a, b) => {
@@ -51,7 +55,7 @@ if (filters.length) {
       if (link === active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    const desiredOrder = category === 'All' ? allOrder : category === 'Mobile' ? mobileOrder : category === 'Industrial & Engineering' ? industrialOrder : null;
+    const desiredOrder = category === 'All' ? allOrder : category === 'Mobile' ? mobileOrder : category === 'Fintech' ? fintechOrder : category === 'Industrial & Engineering' ? industrialOrder : null;
     if (desiredOrder !== appliedOrder) {
       let orderIndex = 0;
       const orderedCards = desiredOrder ? cards.map(card => desiredOrder.includes(card) ? desiredOrder[orderIndex++] : card) : cards;
