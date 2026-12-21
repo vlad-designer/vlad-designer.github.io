@@ -37,3 +37,18 @@
 @keyframes motion-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.65}}
 @media(max-width:800px){.hero-motion{max-width:520px}}
 @media(prefers-reduced-motion:reduce){.hero-motion *,.hero-motion *::before,.hero-motion *::after{animation:none!important}.motion-toggle{display:none}.motion-line{stroke-dashoffset:0;opacity:1}.motion-area{clip-path:none;opacity:1}.motion-chart-point{opacity:1}}
+
+/* Floating design-tool marks, composed into the glass hero. */
+.motion-tool{position:absolute;z-index:3;display:grid;place-items:center;width:8.4cqw;height:8.4cqw;border-radius:2cqw;transform:rotateX(8deg) rotateY(-9deg) rotateZ(var(--tool-angle,0deg)) translateZ(24px);background:linear-gradient(145deg,#fffffff5,#eef0fbbf);box-shadow:inset 0 1px 1px #fff,0 3px 6px -4px #6576a841;animation:motion-tool-drift 10s ease-in-out infinite;animation-delay:var(--tool-delay,0s)}
+.motion-tool svg{width:4.7cqw;height:4.7cqw;display:block}
+.motion-tool-figma{left:7%;top:3.9%;width:9.6cqw;height:9.6cqw;--tool-angle:-6deg;--tool-delay:-1s}
+.motion-tool-component{left:20.3%;top:1.9%;color:#895bd9;--tool-angle:7deg;--tool-delay:-3.2s}
+.motion-tool-layout{left:31.2%;top:3%;color:#7771ce;--tool-angle:-4deg;--tool-delay:-5.5s}
+.motion-tool-frame{left:42.1%;top:4.5%;color:#7182a7;--tool-angle:6deg;--tool-delay:-7.7s}
+.motion-figma-mark{display:grid;grid-template-columns:repeat(2,2.1cqw);grid-template-rows:repeat(3,2.1cqw)}
+.motion-figma-mark i:nth-child(1){background:#f24e1e;border-radius:50% 0 0 50%}
+.motion-figma-mark i:nth-child(2){background:#ff7262;border-radius:0 50% 50% 0}
+.motion-figma-mark i:nth-child(3){background:#a259ff;border-radius:50% 0 0 50%}
+.motion-figma-mark i:nth-child(4){background:#1abcfe;border-radius:50%}
+.motion-figma-mark i:nth-child(5){background:#0acf83;border-radius:50% 0 50% 50%}
+@keyframes motion-tool-drift{0%,100%{translate:0 0}50%{translate:0 -1cqw}}
