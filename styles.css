@@ -136,3 +136,9 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 .case-contribution dd{font-size:15px;line-height:1.5;font-weight:550;margin:0}
 @media(max-width:800px){.expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.expertise-grid article:nth-child(2){border-right:0}.case-contribution dl{grid-template-columns:repeat(2,minmax(0,1fr))}.case-contribution dl>div:last-child{grid-column:1/-1}}
 @media(max-width:480px){.expertise{padding-bottom:28px}.expertise-grid{gap:20px 14px}.expertise-grid h3{font-size:16px}.expertise-grid p{font-size:13px}.expertise-grid article{padding-right:10px}.case-contribution{margin-bottom:24px}.case-contribution dl{gap:14px}.case-contribution dd{font-size:14px}}
+
+/* Consistent outline icons alongside the expertise headings. */
+.expertise-grid h3{display:flex;align-items:center;gap:8px}
+.expertise-icon{display:block;color:var(--accent);width:22px;height:22px;flex:0 0 22px}
+@media(max-width:480px){.expertise-icon{width:20px;height:20px;flex-basis:20px}.expertise-grid h3{gap:6px}}
+@media(max-width:360px){.expertise-grid h3{align-items:flex-start;min-height:36px}}
