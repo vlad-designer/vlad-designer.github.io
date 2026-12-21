@@ -41,7 +41,7 @@
 /* Floating design-tool marks, composed into the glass hero. */
 .motion-tool{position:absolute;z-index:3;display:grid;place-items:center;width:8.4cqw;height:8.4cqw;border-radius:2cqw;transform:rotateX(8deg) rotateY(-9deg) rotateZ(var(--tool-angle,0deg)) translateZ(24px);background:linear-gradient(145deg,#fffffff5,#eef0fbbf);box-shadow:inset 0 1px 1px #fff,0 3px 6px -4px #6576a841;animation:motion-tool-drift 10s ease-in-out infinite;animation-delay:var(--tool-delay,0s)}
 .motion-tool svg{width:4.7cqw;height:4.7cqw;display:block}
-.motion-tool-figma{left:39%;top:15.5%;width:11.52cqw;height:11.52cqw;--tool-angle:-6deg;--tool-delay:-1s}
+.motion-tool-figma{left:39%;top:max(4%,calc(15.5% - 30px));width:11.52cqw;height:11.52cqw;--tool-angle:-6deg;--tool-delay:-1s}
 .motion-figma-mark{display:grid;grid-template-columns:repeat(2,2.52cqw);grid-template-rows:repeat(3,2.52cqw)}
 .motion-figma-mark i:nth-child(1){background:#f24e1e;border-radius:50% 0 0 50%}
 .motion-figma-mark i:nth-child(2){background:#ff7262;border-radius:0 50% 50% 0}
