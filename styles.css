@@ -105,3 +105,8 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 /* Compact back navigation on project case pages. */
 .case .back.secondary{display:inline-flex;align-items:center;gap:7px}
 .case .back.secondary svg{flex:none;display:block}
+
+
+/* Shared Experience table columns keep all job titles aligned. */
+.experience span{text-align:left;justify-self:start}
+@media(min-width:721px){.experience{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;column-gap:12px}.experience>div{grid-column:1/-1;grid-template-columns:subgrid;column-gap:12px}}
