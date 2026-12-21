@@ -25,7 +25,8 @@
     const scroll = window.scrollY;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - h);
     const mobile = window.innerWidth <= 720;
-    const depth = mobile ? 240 : 420;
+    // With 1050px CSS perspective, this depth projects to 65% of natural size.
+    const depth = 1050 * (1 / .65 - 1);
     const lift = mobile ? 16 : 24;
     const start = h * 1.04;
     const changes = [];
