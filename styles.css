@@ -32,3 +32,9 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 @media(min-width:1000px){.intro-visual{margin-right:-12px}}
 @media(max-width:800px){.intro{grid-template-columns:minmax(0,1fr);gap:10px;padding:48px 0 38px}.intro h1{font-size:clamp(38px,7vw,57px)}.intro .lead{font-size:18px;max-width:620px}.intro-visual img{max-width:520px}.intro-visual{margin:0 auto;width:100%}}
 @media(max-width:480px){.intro{padding:42px 0 30px}.intro h1{font-size:clamp(36px,9vw,44px)}.intro .lead{font-size:16px}.intro-visual{margin-top:5px}}
+
+
+/* Project detail artwork: full content width, natural proportions, no backing. */
+.case .gallery figure{background:transparent;border:0;padding:0;min-width:0}
+.case .gallery .zoom{width:100%;max-width:100%}
+.case .gallery .zoom img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;clip-path:none;border-radius:12px}
