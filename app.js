@@ -47,6 +47,8 @@ if (filters.length) {
   });
   function syncFilter(scrollToWork = false) {
     const hash = location.hash.toLowerCase();
+    // Keep the current project list in place when navigating to About.
+    if (hash === "#about" && appliedCategory !== null) return;
     const active = filters.find(link => link.getAttribute('href') === hash) || filters[0];
     const category = active.dataset.filter;
     if (category !== appliedCategory) visibleLimit = pageSize;

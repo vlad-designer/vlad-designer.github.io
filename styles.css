@@ -63,3 +63,8 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 /* Keep the longer recommendation link readable on small screens. */
 @media(max-width:600px){.mast{gap:12px}.mast .brand{min-width:0}.mast nav{flex-direction:column;align-items:flex-end;text-align:right;gap:4px;max-width:44%;flex:0 1 auto;line-height:1.2}.mast nav a{font-size:14px}}
 
+
+
+/* About navigation stays accessible beside the sticky category filters. */
+#work .filters .filters-about{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;border-color:transparent;color:var(--ink);font-weight:550;white-space:nowrap;padding-right:0}
+#work .filters .filters-about:hover{color:var(--accent);border-color:transparent}
