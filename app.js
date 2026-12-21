@@ -17,6 +17,8 @@ if (filters.length) {
     };
     return rank(a) - rank(b);
   });
+  const hasUpdatedPreview = card => /-preview\.webp$/.test(card.querySelector('.thumb img').getAttribute('src'));
+  const allOrder = [...cards.filter(hasUpdatedPreview), ...cards.filter(card => !hasUpdatedPreview(card))];
   let appliedOrder = null;
   function syncFilter(scrollToWork = false) {
     const hash = location.hash.toLowerCase();
@@ -26,7 +28,7 @@ if (filters.length) {
       if (link === active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    const desiredOrder = category === 'Mobile' ? mobileOrder : category === 'Industrial & Engineering' ? industrialOrder : null;
+    const desiredOrder = category === 'All' ? allOrder : category === 'Mobile' ? mobileOrder : category === 'Industrial & Engineering' ? industrialOrder : null;
     if (desiredOrder !== appliedOrder) {
       let orderIndex = 0;
       const orderedCards = desiredOrder ? cards.map(card => desiredOrder.includes(card) ? desiredOrder[orderIndex++] : card) : cards;
