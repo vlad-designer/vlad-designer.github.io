@@ -41,7 +41,6 @@ if (filters.length) {
       card.hidden = category !== 'All' && !card.dataset.category.split('|').includes(category);
       if (!card.hidden) count++;
     });
-    document.querySelector('#count').textContent = count + ' ' + (count === 1 ? 'project' : 'projects');
     document.querySelector('#no-results').hidden = !!count;
     if (scrollToWork && category !== 'All') work.scrollIntoView({behavior: 'instant', block: 'start'});
   }
