@@ -9,7 +9,7 @@ if (filters.length) {
     if (card) mobileOrder.splice(position, 0, card);
   }
   const industrialCards = cards.filter(card => card.dataset.category.split('|').includes('Industrial & Engineering'));
-  const industrialPriority = ["projects/data-monitoring.html","projects/startup-analytics.html","projects/marketing-analytics.html","projects/vehicle-inventory.html"];
+  const industrialPriority = ["projects/vehicle-inventory.html","projects/data-monitoring.html","projects/startup-analytics.html","projects/marketing-analytics.html"];
   const industrialOrder = [...industrialCards].sort((a, b) => {
     const rank = card => {
       const index = industrialPriority.indexOf(card.querySelector('.card-link').getAttribute('href'));
