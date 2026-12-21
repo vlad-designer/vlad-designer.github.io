@@ -72,3 +72,7 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 /* Reserve the About link space, but reveal it only while the bar is pinned. */
 #work .filters .filters-about{visibility:hidden}
 #work .filters.is-stuck .filters-about{visibility:visible}
+
+
+/* Match the Projects heading to the hero eyebrow. */
+#work .section-head h2{font-size:14px;font-weight:650;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;line-height:normal}
