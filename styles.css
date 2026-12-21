@@ -94,3 +94,6 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
   @media(max-width:720px){.z-parallax.is-batch-entering{--batch-lift:16px}}
   .z-parallax:focus-within{opacity:1;transform:none;transition:none;animation:none}
 }
+
+/* Give the recommendations link the same accent as the Projects heading. */
+.mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]{color:var(--accent)}
