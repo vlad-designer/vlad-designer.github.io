@@ -38,3 +38,7 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 .case .gallery figure{background:transparent;border:0;padding:0;min-width:0}
 .case .gallery .zoom{width:100%;max-width:100%}
 .case .gallery .zoom img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;clip-path:none;border-radius:12px}
+
+/* Keep category navigation visible while browsing the project grid. */
+#work .filters{position:sticky;top:0;z-index:10;background:var(--paper);padding-block:12px;margin:3px 0 18px}
+@media(max-width:720px){#work .filters{padding-block:10px;margin:5px 0 20px;gap:6px}#work .filters a{padding:7px 12px}}
