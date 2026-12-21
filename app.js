@@ -8,7 +8,16 @@ if (filters.length) {
     const card = mobileCards.find(card => card.querySelector('.card-link').getAttribute('href') === href);
     if (card) mobileOrder.splice(position, 0, card);
   }
-  let mobileOrderApplied = false;
+  const industrialCards = cards.filter(card => card.dataset.category.split('|').includes('Industrial & Engineering'));
+  const industrialPriority = ["projects/data-monitoring.html","projects/startup-analytics.html","projects/marketing-analytics.html","projects/vehicle-inventory.html"];
+  const industrialOrder = [...industrialCards].sort((a, b) => {
+    const rank = card => {
+      const index = industrialPriority.indexOf(card.querySelector('.card-link').getAttribute('href'));
+      return index < 0 ? industrialPriority.length : index;
+    };
+    return rank(a) - rank(b);
+  });
+  let appliedOrder = null;
   function syncFilter(scrollToWork = false) {
     const hash = location.hash.toLowerCase();
     const active = filters.find(link => link.getAttribute('href') === hash) || filters[0];
@@ -17,13 +26,13 @@ if (filters.length) {
       if (link === active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    const isMobile = category === 'Mobile';
-    if (isMobile !== mobileOrderApplied) {
-      let mobileIndex = 0;
-      const orderedCards = isMobile ? cards.map(card => mobileCards.includes(card) ? mobileOrder[mobileIndex++] : card) : cards;
+    const desiredOrder = category === 'Mobile' ? mobileOrder : category === 'Industrial & Engineering' ? industrialOrder : null;
+    if (desiredOrder !== appliedOrder) {
+      let orderIndex = 0;
+      const orderedCards = desiredOrder ? cards.map(card => desiredOrder.includes(card) ? desiredOrder[orderIndex++] : card) : cards;
       const grid = work.querySelector('.projects');
       orderedCards.forEach(card => grid.appendChild(card));
-      mobileOrderApplied = isMobile;
+      appliedOrder = desiredOrder;
     }
     let count = 0;
     cards.forEach(card => {
