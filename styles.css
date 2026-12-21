@@ -96,4 +96,5 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 }
 
 /* Give the recommendations link the same accent as the Projects heading. */
-.mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]{color:var(--accent)}
+.mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]{color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.mast nav .recommendations-icon{width:16px;height:16px;flex:none;display:block}
