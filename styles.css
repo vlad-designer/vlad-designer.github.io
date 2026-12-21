@@ -62,3 +62,7 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 
 /* Keep the longer recommendation link readable on small screens. */
 @media(max-width:600px){.mast{gap:12px}.mast .brand{min-width:0}.mast nav{flex-direction:column;align-items:flex-end;text-align:right;gap:4px;max-width:44%;flex:0 1 auto;line-height:1.2}.mast nav a{font-size:14px}}
+
+
+/* About portrait alongside the name. */
+.about-identity{display:flex;align-items:center;gap:12px;margin-top:8px}.about-identity img{width:56px;height:56px;flex-shrink:0;border-radius:50%;object-fit:cover;object-position:50% 40%;border:1px solid #dfe1e7}@media(max-width:480px){.about-identity img{width:48px;height:48px}}
