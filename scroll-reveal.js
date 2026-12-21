@@ -16,6 +16,7 @@
   // The initial viewport is fully rendered, including partially visible cards.
   const initialTop = window.scrollY;
   const initialBottom = initialTop + window.innerHeight;
+  const initialVisible = new WeakSet(targets.filter(el => !el.hidden && el.offsetHeight && layoutTop(el) < initialBottom && layoutTop(el) + el.offsetHeight > initialTop));
   let frame = 0;
   let previous = new WeakMap();
   const hiddenCards = new WeakSet(targets.filter(el => el.hidden));
@@ -51,7 +52,7 @@
       const justShown = hiddenCards.delete(el);
       const top = layoutTop(el);
       const end = Math.min(start - 1, Math.max(h * .656, top - maxScroll));
-      const fixed = top < h || (top < initialBottom && top + el.offsetHeight > initialTop);
+      const fixed = top < h || (initialVisible.has(el) && top < initialBottom && top + el.offsetHeight > initialTop);
       const progress = fixed ? 1 : clamp((start - (top - scroll)) / (start - end), 0, 1);
       // View more can insert a row that is already inside the viewport.
       // Give it an explicit entrance instead of jumping to its final depth.
