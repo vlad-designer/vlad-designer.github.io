@@ -84,7 +84,7 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
     opacity:var(--depth-opacity,1);
     transform:perspective(1050px) translate3d(0,var(--depth-y,0px),var(--depth-z,0px));
     transform-origin:center 12%;
-    transition:transform 110ms linear,opacity 110ms linear;
+    transition:transform 88ms linear,opacity 88ms linear;
   }
   .z-parallax:focus-within{opacity:1;transform:none;transition:none}
 }

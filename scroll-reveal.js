@@ -32,7 +32,7 @@
     for (const el of targets) {
       if (el.hidden || !el.offsetHeight) continue;
       const top = layoutTop(el);
-      const end = Math.min(start - 1, Math.max(h * .56, top - maxScroll));
+      const end = Math.min(start - 1, Math.max(h * .656, top - maxScroll));
       const fixed = top < h || (top < initialBottom && top + el.offsetHeight > initialTop);
       const progress = fixed ? 1 : clamp((start - (top - scroll)) / (start - end), 0, 1);
       const eased = 1 - (1 - progress) ** 2;
