@@ -18,6 +18,14 @@
   const initialBottom = initialTop + window.innerHeight;
   let frame = 0;
   let previous = new WeakMap();
+  const hiddenCards = new WeakSet(targets.filter(el => el.hidden));
+  for (const el of targets) {
+    el.addEventListener('animationend', event => {
+      if (event.target === el && event.animationName === 'depth-batch-enter') {
+        el.classList.remove('is-batch-entering');
+      }
+    });
+  }
   function update() {
     frame = 0;
     if (reduced.matches) return;
@@ -30,12 +38,24 @@
     const lift = mobile ? 16 : 24;
     const start = h * 1.04;
     const changes = [];
+    const entering = [];
+    const concealed = [];
     for (const el of targets) {
-      if (el.hidden || !el.offsetHeight) continue;
+      if (el.hidden || !el.offsetHeight) {
+        if (el.hidden) {
+          hiddenCards.add(el);
+          if (el.classList.contains('is-batch-entering')) concealed.push(el);
+        }
+        continue;
+      }
+      const justShown = hiddenCards.delete(el);
       const top = layoutTop(el);
       const end = Math.min(start - 1, Math.max(h * .656, top - maxScroll));
       const fixed = top < h || (top < initialBottom && top + el.offsetHeight > initialTop);
       const progress = fixed ? 1 : clamp((start - (top - scroll)) / (start - end), 0, 1);
+      // View more can insert a row that is already inside the viewport.
+      // Give it an explicit entrance instead of jumping to its final depth.
+      if (justShown && !fixed && progress > 0 && top - scroll < h && top + el.offsetHeight > scroll) entering.push(el);
       const eased = 1 - (1 - progress) ** 2;
       const values = [Math.round(-depth * (1 - eased)), Math.round(lift * (1 - eased)), Math.round(eased * 1000) / 1000];
       const key = [fixed, ...values].join(',');
@@ -48,6 +68,8 @@
       el.style.setProperty('--depth-opacity', opacity);
       el.classList.toggle('z-parallax', !fixed);
     }
+    for (const el of concealed) el.classList.remove('is-batch-entering');
+    for (const el of entering) el.classList.add('is-batch-entering');
   }
 
   function schedule() {
