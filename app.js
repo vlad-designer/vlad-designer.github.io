@@ -22,7 +22,10 @@ if (filters.length) {
     return rank(a) - rank(b);
   });
   const hasUpdatedPreview = card => /-preview\.webp$/.test(card.querySelector('.thumb img').getAttribute('src'));
-  const allOrder = [...cards.filter(hasUpdatedPreview), ...cards.filter(card => !hasUpdatedPreview(card))];
+  const homepagePriority = ["projects/healthcare-logistics.html","projects/trading-mobile.html","projects/trading.html","projects/marketing-analytics.html","projects/neighborhood-investment.html","projects/grapevine.html","projects/financial-contracts.html","projects/influencers-marketing.html"];
+  const priorityCards = homepagePriority.map(href => cards.find(card => card.querySelector('.card-link').getAttribute('href') === href)).filter(Boolean);
+  const otherCards = cards.filter(card => !priorityCards.includes(card));
+  const allOrder = [...priorityCards, ...otherCards.filter(hasUpdatedPreview), ...otherCards.filter(card => !hasUpdatedPreview(card))];
   const grid = work.querySelector('.projects');
   const pagination = document.querySelector('#projects-pagination');
   const viewMore = document.querySelector('#view-more');
