@@ -65,13 +65,13 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 
 
 
-/* About navigation stays accessible beside the sticky category filters. */
-#work .filters .filters-about{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;align-self:stretch;border-color:transparent;color:var(--ink);font-weight:550;white-space:nowrap;padding-right:0}
-#work .filters .filters-about:hover{color:var(--accent);border-color:transparent}
-
-/* Reserve the About link space, but reveal it only while the bar is pinned. */
-#work .filters .filters-about{visibility:hidden}
-#work .filters.is-stuck .filters-about{visibility:visible}
+/* Quick links are visible only while category navigation is pinned. */
+#work .filters .filters-actions{margin-left:auto;display:flex;align-items:center;gap:12px;visibility:hidden;flex:0 0 auto}
+#work .filters.is-stuck .filters-actions{visibility:visible}
+#work .filters .filters-actions a{display:inline-flex;align-items:center;gap:5px;justify-content:center;border-color:transparent;color:var(--ink);font-weight:550;white-space:nowrap;padding:8px 0}
+#work .filters .filters-actions a:hover{color:var(--accent);border-color:transparent}
+#work .filters .filters-actions svg{flex:none}
+@media(max-width:720px){#work .filters .filters-actions{display:none;gap:12px}#work .filters.is-stuck .filters-actions{display:flex}#work .filters .filters-actions a{font-size:13px;padding:6px 0}}
 
 
 /* Match the Projects heading to the hero eyebrow. */
