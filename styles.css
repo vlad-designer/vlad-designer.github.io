@@ -161,6 +161,6 @@ img[src$="88510168e138405e.webp"]{border-radius:0;clip-path:inset(3.42% 1.62% .3
 @media(max-width:480px){.product-metrics-home{padding:24px 0 32px}.product-metrics-case{margin-bottom:24px}.metrics-grid{gap:20px 14px;margin-top:18px}.metric-item{padding-right:10px}.metric-label{font-size:13px}.metric-project{font-size:12px}.metric-stars{font-size:13px}}
 
 /* Download CV link in the shared header. */
-.mast nav .cv-download{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.mast nav .cv-download svg{flex:none}
+.mast nav .cv-download,.mast nav .about-link{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mast nav .cv-download svg,.mast nav .about-link svg{flex:none}
 @media(max-width:480px){.mast nav{flex-wrap:wrap;column-gap:8px;row-gap:2px}.mast nav a{font-size:13px}.mast nav .recommendations-icon{width:14px;height:14px}.mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]{gap:5px}.mast nav a[href="https://www.linkedin.com/in/vladui/details/recommendations/"]::after{width:11px;height:11px}}
