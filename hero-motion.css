@@ -56,4 +56,4 @@
 .motion-tool-claude{left:calc(2.4% + 30px);top:calc(35% + 40px);--tool-angle:-6deg;--tool-delay:-3.2s;background:radial-gradient(ellipse at 0% 0%,#dfe3f2a6,transparent 58%),linear-gradient(145deg,#fffffff5,#eef0fbbf);border-top-color:#e4e6f0;border-left-color:#e4e6f0}
 .motion-tool-claude svg{transform:none;transform-origin:center;align-self:center;justify-self:center}
 .motion-tool-chatgpt{right:7%;top:calc(43% - 14px);--tool-angle:4deg;--tool-delay:-5.4s}
-.motion-tool-chatgpt svg{opacity:.5}
+.motion-tool-chatgpt svg{opacity:1;fill:#484a54}
