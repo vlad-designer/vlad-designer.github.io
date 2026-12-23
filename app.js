@@ -4,7 +4,7 @@ if (filters.length) {
   const cards = [...document.querySelectorAll('[data-category]')];
   const mobileCards = cards.filter(card => card.dataset.category.split('|').includes('Mobile'));
   const mobileOrder = mobileCards.filter(card => !['projects/influencers-marketing.html', 'projects/trading-mobile.html', 'projects/hr-ai-mobile.html', 'projects/neighborhood-investment.html'].includes(card.querySelector('.card-link').getAttribute('href')));
-  for (const [href, position] of [['projects/influencers-marketing.html', 1], ['projects/trading-mobile.html', 2], ['projects/hr-ai-mobile.html', 3], ['projects/neighborhood-investment.html', 4]]) {
+  for (const [href, position] of [['projects/trading-mobile.html', 0], ['projects/influencers-marketing.html', 1], ['projects/hr-ai-mobile.html', 3], ['projects/neighborhood-investment.html', 4]]) {
     const card = mobileCards.find(card => card.querySelector('.card-link').getAttribute('href') === href);
     if (card) mobileOrder.splice(position, 0, card);
   }
