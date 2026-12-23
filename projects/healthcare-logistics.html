@@ -12,12 +12,12 @@
 html.journey-open{overflow:hidden}
 .journey-shell{height:100%;display:flex;flex-direction:column;min-height:0}
 .journey-header{padding:25px 30px 23px;border-bottom:1px solid var(--line);flex:none}
-.journey-header-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.journey-header-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .journey-header-top .category{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .journey-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink)}
 .journey-close:hover{color:var(--accent);border-color:var(--accent)}
-.journey-header h2{font-size:clamp(32px,6vw,44px);line-height:1.06;letter-spacing:-.055em;font-weight:650;margin:0 0 8px}
-.journey-header h2 span{color:var(--accent)}
+.journey-header h2{font-size:clamp(28px,calc(6vw - 4px),40px);line-height:1.06;letter-spacing:-.055em;font-weight:650;margin:0 0 4px}
+.journey-header h2 span{color:inherit}
 .journey-header p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
 
 .journey-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 30px max(30px,env(safe-area-inset-bottom));scrollbar-gutter:stable}
